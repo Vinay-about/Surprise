@@ -3,201 +3,183 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff0f5">
-<title>A Little Surprise 💗</title>
+<meta name="theme-color" content="#080509">
+<title>Hey Beautiful 💗</title>
 <style>
+:root{--pink:#ff2d9b;--hot:#ff168d;--rose:#ff8ac8;--bg:#080509;--panel:#160b16;--muted:#c5a9bb}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:'Trebuchet MS',Arial,sans-serif;text-align:center;color:#78445e;background:linear-gradient(135deg,#ffe0ed,#fff5f9,#f2dfff);overflow-x:hidden}
-.screen{min-height:100vh;display:none;flex-direction:column;justify-content:center;align-items:center;padding:25px 18px}
+body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(ellipse at 50% 100%,#31091f 0%,#160914 42%,#070609 82%);font-family:Georgia,'Trebuchet MS',serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;background-image:radial-gradient(#8d6682 .7px,transparent .7px);background-size:13px 13px}
+.screen{display:none;position:relative;z-index:1;min-height:100svh;padding:28px 18px 38px;align-items:center;justify-content:center;flex-direction:column;text-align:center}
 .screen.active{display:flex}
-h1{font-size:clamp(25px,6vw,34px);margin:12px 0}
-p{line-height:1.65;font-size:17px;max-width:520px}
-button{border:0;border-radius:30px;padding:14px 27px;background:#ff72a5;color:white;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 5px 15px #e5a0bd;margin:8px}
-button:active{transform:scale(.97)}
-button:disabled{opacity:.5;cursor:default}
-.envelope{font-size:100px;animation:float 2s infinite;cursor:pointer}
-@keyframes float{50%{transform:translateY(-13px)}}
-.character{position:relative;width:180px;height:180px;margin:15px auto;animation:bob 2s infinite ease-in-out}
-@keyframes bob{50%{transform:translateY(-9px)}}
-.body{position:absolute;width:135px;height:120px;top:35px;left:22px;background:#fff;border-radius:48% 48% 43% 43%;box-shadow:0 7px 20px #d9b8c8}
-.ear{position:absolute;top:17px;width:40px;height:55px;background:#fff;border-radius:50%}
-.left-ear{left:28px;transform:rotate(-25deg)}.right-ear{right:28px;transform:rotate(25deg)}
-.eye{position:absolute;top:76px;width:10px;height:15px;background:#553b49;border-radius:50%;animation:blink 4s infinite}
-.left-eye{left:59px}.right-eye{right:59px}
-@keyframes blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.1)}}
-.cheek{position:absolute;top:98px;width:20px;height:10px;background:#ffb5ca;border-radius:50%}
-.left-cheek{left:39px}.right-cheek{right:39px}
-.mouth{position:absolute;top:101px;left:64px;width:12px;height:8px;border-bottom:3px solid #70485a;border-radius:50%}
-.heart{position:absolute;color:#ff70a5;font-size:26px;animation:heart 2s infinite}
-.heart.one{right:0;top:0}.heart.two{left:0;bottom:5px;animation-delay:.6s}
-@keyframes heart{50%{transform:translateY(-12px) scale(1.2)}}
-.meter{width:min(310px,85vw);height:20px;background:#f5c9db;border-radius:30px;overflow:hidden;margin:18px}
-.fill{height:100%;width:0%;background:linear-gradient(90deg,#ff6c9d,#c77dff);transition:width .08s;border-radius:30px}
-#percent{font-size:32px;font-weight:bold;color:#ed5c91}
-.message{width:min(370px,90vw);min-height:135px;padding:24px 20px;background:#fff;border-radius:20px;box-shadow:0 5px 20px #eac5d7;font-size:19px;line-height:1.7;display:flex;align-items:center;justify-content:center}
-.final-message{font-size:clamp(22px,5.5vw,29px);font-weight:bold;min-height:190px;border:2px solid #ffd0e1}
-.small{font-size:14px;color:#a36c88}
-.sparkle{position:fixed;top:-25px;z-index:-1;pointer-events:none;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+h1{font-size:clamp(29px,7vw,43px);margin:17px 0 9px;font-weight:500}
+p{color:#d8c4d1;line-height:1.65;font-size:14px;max-width:340px}
+.script{font-style:italic;font-weight:bold;color:#ff79bd;font-size:clamp(28px,7vw,39px);text-shadow:0 0 18px #ff168d55}
+button{font-family:inherit;cursor:pointer;color:white;border:0}
+.pill{padding:13px 27px;border-radius:30px;background:linear-gradient(90deg,#ff168d,#ff43b1);font-size:14px;box-shadow:0 0 20px #ff168d40;margin-top:18px}
+.pill:active,.bar:active,.note-card:active{transform:scale(.98)}
+.avatar{width:94px;height:94px;border-radius:50%;display:grid;place-items:center;margin:0 auto 7px;background:radial-gradient(circle,#4c1741,#170b1b 70%);border:1px solid #ff4da8;box-shadow:0 0 22px #ff168d38}
+.avatar svg{width:73px;height:73px}
+.meter-card{width:min(100%,370px);padding:23px 20px;border:1px solid #4c1939;border-radius:15px;background:#160b16;box-shadow:0 0 22px #ff168d12}
+.meter-title{font-size:15px;color:#ead8e4}
+.percent{font-family:Arial,sans-serif;font-weight:bold;font-size:27px;color:#ff55b2;margin:7px}
+.track{height:10px;background:#462038;border-radius:30px;overflow:hidden;margin:16px 0 10px}
+.track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8ac8,#ff168d);border-radius:30px;box-shadow:0 0 12px #ff168d;transition:width .08s}
+.caption{font-size:11px;color:#ff65b6}
+.warning{color:#ffbd53;font-size:11px;letter-spacing:.5px;margin-top:10px}
+.heart-icon{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:#200e20;border:1px solid #64264e;box-shadow:0 0 22px #ff168d35;margin-bottom:15px}
+.heart-icon span{font-size:35px;color:#ff5bb5;text-shadow:0 0 15px #ff168d}
+.sub{font-size:12px;color:#bfa9b9;margin:0 0 20px}
+.bars{width:min(100%,370px);display:flex;flex-direction:column;gap:9px}
+.bar{width:100%;min-height:43px;border-radius:10px;background:#38202f;border:1px solid #4c2a40;color:#ffb5d9;font-size:12px;padding:11px 14px;transition:.2s}
+.bar.revealed{background:#24151f;color:#fff;border-color:#63314e}
+.bar .heart-small{color:#ff70bd;font-size:17px}
+.note-heading{font-size:26px;font-style:italic;font-weight:bold;margin-bottom:26px}
+.note-card{width:min(100%,330px);min-height:210px;border-radius:9px;background:linear-gradient(145deg,#ffe2f1,#ffc8e2);color:#aa477b;box-shadow:0 8px 35px #ff168d22;border:0;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.note-top{width:100%;display:flex;justify-content:space-between;color:#ff4da8}
+.note-heart{font-size:37px;color:#ff279b;margin:12px}
+.note-hint{font-size:11px;color:#b85b8d}
+.letter{width:min(100%,370px);min-height:390px;padding:24px 22px;border-radius:9px;background:linear-gradient(145deg,#ffe5f3,#ffc9e3);color:#985078;text-align:left;box-shadow:0 8px 35px #ff168d22}
+.letter-heart{text-align:center;color:#ff279b;font-size:28px;margin-bottom:22px}
+#typed{font-size:13px;line-height:1.9;white-space:pre-wrap;color:#8e4a72;min-height:235px}
+.final-text{font-style:italic;font-weight:bold;font-size:clamp(20px,5vw,25px);color:#f7dce9;margin-top:20px}
+.tiny{font-size:10px;color:#806679;margin-top:45px}
+@media(min-width:600px){.screen{padding-top:45px;padding-bottom:45px}}
 </style>
 </head>
 <body>
 
-<section class="screen active" id="s1">
-  <div class="envelope" onclick="begin()">💌</div>
-  <h1>A Little Surprise</h1>
-  <p>Someone made something special for you...</p>
-  <button onclick="begin()">Open Your Letter 💗</button>
-  <p class="small">Tap the envelope to begin</p>
-</section>
-
-<section class="screen" id="s2">
-  <div class="character">
-    <div class="heart one">♥</div><div class="heart two">♥</div>
-    <div class="ear left-ear"></div><div class="ear right-ear"></div>
-    <div class="body"></div><div class="eye left-eye"></div><div class="eye right-eye"></div>
-    <div class="cheek left-cheek"></div><div class="cheek right-cheek"></div><div class="mouth"></div>
+<section class="screen active" id="intro">
+  <div class="avatar">
+    <svg viewBox="0 0 100 100" aria-label="Cute white cartoon">
+      <circle cx="50" cy="51" r="35" fill="#fff"/>
+      <path d="M23 35 Q12 10 34 25 Q50 5 66 25 Q89 12 77 40" fill="#fff"/>
+      <circle cx="39" cy="49" r="3.3" fill="#49313d"/><circle cx="61" cy="49" r="3.3" fill="#49313d"/>
+      <ellipse cx="31" cy="59" rx="7" ry="4" fill="#ff9fbd"/><ellipse cx="69" cy="59" rx="7" ry="4" fill="#ff9fbd"/>
+      <path d="M45 61 Q50 67 55 61" fill="none" stroke="#694452" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
   </div>
-  <h1>Hiii! 💗</h1>
-  <p>I have a tiny surprise for you!</p>
-  <button onclick="showMeter()">Let's See ✨</button>
+  <div class="script">Hey Beautiful</div>
+  <p>Do you even know how cute you are?</p>
+  <button class="pill" onclick="openHeart()">Open My Heart ♥</button>
+  <div class="tiny">@yourlittle-surprise</div>
 </section>
 
-<section class="screen" id="s3">
-  <h1>Measuring Cuteness...</h1>
-  <div class="character">
-    <div class="ear left-ear"></div><div class="ear right-ear"></div>
-    <div class="body"></div><div class="eye left-eye"></div><div class="eye right-eye"></div>
-    <div class="cheek left-cheek"></div><div class="cheek right-cheek"></div><div class="mouth"></div>
+<section class="screen" id="meterScreen">
+  <div class="meter-card">
+    <div class="meter-title">Measuring your cuteness...</div>
+    <div class="percent" id="percent">0%</div>
+    <div class="track"><span id="fill"></span></div>
+    <div class="caption" id="meterCaption">Calculating cuteness...</div>
+    <div class="warning" id="warning" hidden>⚠ WARNING: TOO CUTE TO HANDLE</div>
   </div>
-  <div id="percent">0%</div>
-  <div class="meter"><div class="fill" id="fill"></div></div>
-  <p id="meterText">Calculating cuteness... 💕</p>
 </section>
 
-<section class="screen" id="s4">
-  <div class="character">
-    <div class="heart one">♥</div><div class="ear left-ear"></div><div class="ear right-ear"></div>
-    <div class="body"></div><div class="eye left-eye"></div><div class="eye right-eye"></div>
-    <div class="cheek left-cheek"></div><div class="cheek right-cheek"></div><div class="mouth"></div>
+<section class="screen" id="messagesScreen">
+  <div class="heart-icon"><span>♥</span></div>
+  <h1 class="script" style="font-size:29px;color:#fff">Just for you</h1>
+  <p class="sub">Tap each one to reveal</p>
+  <div class="bars" id="bars">
+    <button class="bar" data-message="You look adorable"><span class="heart-small">♡</span></button>
+    <button class="bar" data-message="You have the sweetest vibe"><span class="heart-small">♡</span></button>
+    <button class="bar" data-message="You make things feel lighter"><span class="heart-small">♡</span></button>
+    <button class="bar" data-message="You are naturally charming"><span class="heart-small">♡</span></button>
+    <button class="bar" data-message="You make everything feel special"><span class="heart-small">♡</span></button>
   </div>
-  <h1>Surprise! 🎀</h1>
-  <p>There are 5 little messages waiting for you...</p>
-  <button onclick="startMessages()">Open Messages 💌</button>
+  <button class="pill" id="seeMore" onclick="showNote()" hidden>See more →</button>
+  <div class="tiny">@yourlittle-surprise</div>
 </section>
 
-<section class="screen" id="s5">
-  <h1>Little Messages 💗</h1>
-  <p class="small" id="counter">Message 1 of 5</p>
-  <div class="message" id="typedMessage">Tap below to reveal your first message 💌</div>
-  <button id="revealBtn" onclick="revealMessage()">Tap to See 💗</button>
+<section class="screen" id="noteScreen">
+  <div class="note-heading">A little note for you</div>
+  <button class="note-card" onclick="openNote()">
+    <div class="note-top"><span>♥</span><span>♥</span></div>
+    <div class="note-heart">♥</div>
+    <div class="note-hint">Tap to open</div>
+  </button>
+  <div class="tiny">@yourlittle-surprise</div>
 </section>
 
-<section class="screen" id="s6">
-  <h1>A Little Something More... 💞</h1>
-  <div class="message final-message" id="finalMessage" aria-live="polite"></div>
-</section>
-
-<section class="screen" id="s7">
-  <div class="character">
-    <div class="heart one">♥</div><div class="heart two">♥</div>
-    <div class="ear left-ear"></div><div class="ear right-ear"></div>
-    <div class="body"></div><div class="eye left-eye"></div><div class="eye right-eye"></div>
-    <div class="cheek left-cheek"></div><div class="cheek right-cheek"></div><div class="mouth"></div>
+<section class="screen" id="letterScreen">
+  <div class="note-heading">A little note for you</div>
+  <div class="letter">
+    <div class="letter-heart">♥</div>
+    <div id="typed"></div>
+    <button class="pill" id="oneMore" onclick="showFinal()" hidden>One more thing →</button>
   </div>
-  <h1>That's All! 💕</h1>
-  <p>Keep smiling and keep spreading happiness.</p>
-  <p>You're a little bundle of sunshine! ☀️</p>
-  <button onclick="location.reload()">Replay Surprise ↻</button>
+  <div class="tiny">@yourlittle-surprise</div>
+</section>
+
+<section class="screen" id="finalScreen">
+  <div class="avatar">
+    <svg viewBox="0 0 100 100" aria-label="Cute little cartoon">
+      <path d="M25 36 Q17 7 39 25 Q55 8 70 27 Q91 16 78 48 L80 69 Q50 91 20 68Z" fill="#fff" stroke="#e6cbd9" stroke-width="2"/>
+      <circle cx="40" cy="49" r="3" fill="#49313d"/><circle cx="61" cy="49" r="3" fill="#49313d"/>
+      <ellipse cx="31" cy="58" rx="7" ry="4" fill="#ff9fbd"/><ellipse cx="70" cy="58" rx="7" ry="4" fill="#ff9fbd"/>
+      <path d="M45 61 Q50 67 55 61" fill="none" stroke="#694452" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M19 76 Q50 90 81 76" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="final-text">You'll always be special to me</div>
+  <button class="pill" onclick="location.reload()">Replay ↻</button>
 </section>
 
 <script>
-function go(id){
+function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
 }
-function begin(){go('s2');}
-
-let meterStarted=false;
-function showMeter(){
-  go('s3');
-  if(meterStarted)return;
-  meterStarted=true;
-  let value=0;
+function openHeart(){
+  show('meterScreen');
+  let n=0;
+  const fill=document.getElementById('fill');
+  const percent=document.getElementById('percent');
+  const caption=document.getElementById('meterCaption');
+  const warning=document.getElementById('warning');
   const timer=setInterval(()=>{
-    value++;
-    document.getElementById('percent').textContent=value+'%';
-    document.getElementById('fill').style.width=(value/120*100)+'%';
-    if(value===30)document.getElementById('meterText').textContent='A little cute... 🌸';
-    if(value===60)document.getElementById('meterText').textContent='Super cute... 💗';
-    if(value===90)document.getElementById('meterText').textContent='Too much cuteness! ✨';
-    if(value===120){
+    n++;
+    percent.textContent=n+'%';
+    fill.style.width=(n/120*100)+'%';
+    if(n===103)caption.textContent='Calculating cuteness...';
+    if(n===120){
       clearInterval(timer);
-      document.getElementById('meterText').textContent='OVERLOAD! I can’t handle this much cuteness! 💗';
-      setTimeout(()=>go('s4'),1700);
+      caption.textContent='';
+      warning.hidden=false;
+      setTimeout(()=>show('messagesScreen'),1900);
     }
-  },35);
+  },34);
 }
-
-const messages=[
-  'You deserve all the happiness in the world. 💗',
-  'Never forget how special your smile is. 🌸',
-  'May your days be full of little happy moments. ✨',
-  'Sending you a pocket full of sunshine and good vibes. ☀️',
-  'Keep being your wonderful, cheerful self. You are appreciated! 🎀'
-];
-let messageIndex=0;
-function startMessages(){
-  messageIndex=0;
-  document.getElementById('counter').textContent='Message 1 of 5';
-  document.getElementById('typedMessage').textContent='Tap below to reveal your first message 💌';
-  document.getElementById('revealBtn').textContent='Tap to See 💗';
-  go('s5');
-}
-function revealMessage(){
-  document.getElementById('typedMessage').textContent=messages[messageIndex];
-  messageIndex++;
-  if(messageIndex<messages.length){
-    document.getElementById('counter').textContent='Message '+(messageIndex+1)+' of 5';
-    document.getElementById('revealBtn').textContent='See Next Message ➜';
-  }else{
-    document.getElementById('counter').textContent='All 5 messages revealed! 💗';
-    document.getElementById('revealBtn').textContent='One Last Surprise ✨';
-    document.getElementById('revealBtn').onclick=showFinalMessage;
-  }
-}
-
-const finalText='And one last thing... I hope this little surprise made you smile. You deserve kindness, happiness, and all the beautiful little moments life has to offer. Never stop being wonderfully you! 💗✨';
-let finalTimer=null;
-function showFinalMessage(){
-  go('s6');
-  const box=document.getElementById('finalMessage');
-  const text='And one last thing... I hope this little surprise made you smile. You deserve kindness, happiness, and all the beautiful little moments life has to offer. Never stop being wonderfully you! 💗✨';
-  let i=0;
+let revealed=0;
+document.querySelectorAll('.bar').forEach((bar)=>{
+  bar.addEventListener('click',()=>{
+    if(bar.classList.contains('revealed'))return;
+    bar.classList.add('revealed');
+    bar.textContent=bar.dataset.message;
+    revealed++;
+    if(revealed===5)document.getElementById('seeMore').hidden=false;
+  });
+});
+function showNote(){show('noteScreen')}
+function openNote(){show('letterScreen');typeLetter()}
+const letterText="I just wanted to tell you something... you really are special in a way that's hard to explain.\n\nThere's a softness in the way you talk, a sweetness in the way you smile, and something genuine about you that just feels good to be around.\n\nYou don't try to be anything extra, you're just you, and that's what makes you so lovely.";
+let typing;
+function typeLetter(){
+  const box=document.getElementById('typed');
+  const btn=document.getElementById('oneMore');
   box.textContent='';
-  clearInterval(finalTimer);
-  finalTimer=setInterval(()=>{
-    box.textContent+=text.charAt(i);
+  btn.hidden=true;
+  clearInterval(typing);
+  let i=0;
+  typing=setInterval(()=>{
+    box.textContent+=letterText.charAt(i);
     i++;
-    if(i>=text.length){
-      clearInterval(finalTimer);
-      setTimeout(()=>go('s7'),2200);
+    if(i>=letterText.length){
+      clearInterval(typing);
+      btn.hidden=false;
     }
-  },48);
+  },38);
 }
-
-function makeSparkle(){
-  const el=document.createElement('div');
-  el.className='sparkle';
-  el.textContent=['♥','♡','✨','💗'][Math.floor(Math.random()*4)];
-  el.style.left=Math.random()*100+'vw';
-  el.style.fontSize=(14+Math.random()*17)+'px';
-  const duration=5+Math.random()*5;
-  el.style.animationDuration=duration+'s';
-  document.body.appendChild(el);
-  setTimeout(()=>el.remove(),duration*1000);
-}
-setInterval(makeSparkle,650);
+function showFinal(){show('finalScreen')}
 </script>
 </body>
 </html>
