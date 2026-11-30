@@ -14,6 +14,7 @@ h1{font-size:clamp(25px,6vw,34px);margin:12px 0}
 p{line-height:1.65;font-size:17px;max-width:520px}
 button{border:0;border-radius:30px;padding:14px 27px;background:#ff72a5;color:white;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 5px 15px #e5a0bd;margin:8px}
 button:active{transform:scale(.97)}
+button:disabled{opacity:.5;cursor:default}
 .envelope{font-size:100px;animation:float 2s infinite;cursor:pointer}
 @keyframes float{50%{transform:translateY(-13px)}}
 .character{position:relative;width:180px;height:180px;margin:15px auto;animation:bob 2s infinite ease-in-out}
@@ -34,9 +35,8 @@ button:active{transform:scale(.97)}
 .fill{height:100%;width:0%;background:linear-gradient(90deg,#ff6c9d,#c77dff);transition:width .08s;border-radius:30px}
 #percent{font-size:32px;font-weight:bold;color:#ed5c91}
 .message{width:min(370px,90vw);min-height:135px;padding:24px 20px;background:#fff;border-radius:20px;box-shadow:0 5px 20px #eac5d7;font-size:19px;line-height:1.7;display:flex;align-items:center;justify-content:center}
+.final-message{font-size:clamp(22px,5.5vw,29px);font-weight:bold;min-height:190px;border:2px solid #ffd0e1}
 .small{font-size:14px;color:#a36c88}
-.hidden{display:none!important}
-#nextBtn:disabled{opacity:.5;cursor:default}
 .sparkle{position:fixed;top:-25px;z-index:-1;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
 </style>
@@ -82,18 +82,23 @@ button:active{transform:scale(.97)}
     <div class="cheek left-cheek"></div><div class="cheek right-cheek"></div><div class="mouth"></div>
   </div>
   <h1>Surprise! 🎀</h1>
-  <p>Here are a few little messages for you...</p>
-  <button onclick="startMessages()">Read My Messages 💌</button>
+  <p>There are 5 little messages waiting for you...</p>
+  <button onclick="startMessages()">Open Messages 💌</button>
 </section>
 
 <section class="screen" id="s5">
   <h1>Little Messages 💗</h1>
-  <div class="message" id="typedMessage" aria-live="polite">Get ready... ✨</div>
   <p class="small" id="counter">Message 1 of 5</p>
-  <button id="nextBtn" onclick="nextMessage()" disabled>Next Message ➜</button>
+  <div class="message" id="typedMessage">Tap below to reveal your first message 💌</div>
+  <button id="revealBtn" onclick="revealMessage()">Tap to See 💗</button>
 </section>
 
 <section class="screen" id="s6">
+  <h1>A Little Something More... 💞</h1>
+  <div class="message final-message" id="finalMessage" aria-live="polite"></div>
+</section>
+
+<section class="screen" id="s7">
   <div class="character">
     <div class="heart one">♥</div><div class="heart two">♥</div>
     <div class="ear left-ear"></div><div class="ear right-ear"></div>
@@ -112,6 +117,7 @@ function go(id){
   document.getElementById(id).classList.add('active');
 }
 function begin(){go('s2');}
+
 let meterStarted=false;
 function showMeter(){
   go('s3');
@@ -127,11 +133,12 @@ function showMeter(){
     if(value===90)document.getElementById('meterText').textContent='Too much cuteness! ✨';
     if(value===120){
       clearInterval(timer);
-      document.getElementById('meterText').textContent='Cuteness level: UNLIMITED! 🎀';
-      setTimeout(()=>go('s4'),1400);
+      document.getElementById('meterText').textContent='OVERLOAD! I can’t handle this much cuteness! 💗';
+      setTimeout(()=>go('s4'),1700);
     }
   },35);
 }
+
 const messages=[
   'You deserve all the happiness in the world. 💗',
   'Never forget how special your smile is. 🌸',
@@ -140,42 +147,45 @@ const messages=[
   'Keep being your wonderful, cheerful self. You are appreciated! 🎀'
 ];
 let messageIndex=0;
-let typingTimer=null;
 function startMessages(){
   messageIndex=0;
+  document.getElementById('counter').textContent='Message 1 of 5';
+  document.getElementById('typedMessage').textContent='Tap below to reveal your first message 💌';
+  document.getElementById('revealBtn').textContent='Tap to See 💗';
   go('s5');
-  typeCurrentMessage();
 }
-function typeCurrentMessage(){
-  clearInterval(typingTimer);
-  const box=document.getElementById('typedMessage');
-  const counter=document.getElementById('counter');
-  const button=document.getElementById('nextBtn');
-  const full=messages[messageIndex];
-  let i=0;
-  box.textContent='';
-  counter.textContent='Message '+(messageIndex+1)+' of '+messages.length;
-  button.disabled=true;
-  button.textContent='Typing...';
-  typingTimer=setInterval(()=>{
-    box.textContent+=full.charAt(i);
-    i++;
-    if(i>=full.length){
-      clearInterval(typingTimer);
-      button.disabled=false;
-      button.textContent=messageIndex===messages.length-1?'Finish 💗':'Next Message ➜';
-    }
-  },45);
-}
-function nextMessage(){
-  if(messageIndex<messages.length-1){
-    messageIndex++;
-    typeCurrentMessage();
+function revealMessage(){
+  document.getElementById('typedMessage').textContent=messages[messageIndex];
+  messageIndex++;
+  if(messageIndex<messages.length){
+    document.getElementById('counter').textContent='Message '+(messageIndex+1)+' of 5';
+    document.getElementById('revealBtn').textContent='See Next Message ➜';
   }else{
-    clearInterval(typingTimer);
-    go('s6');
+    document.getElementById('counter').textContent='All 5 messages revealed! 💗';
+    document.getElementById('revealBtn').textContent='One Last Surprise ✨';
+    document.getElementById('revealBtn').onclick=showFinalMessage;
   }
 }
+
+const finalText='And one last thing... I hope this little surprise made you smile. You deserve kindness, happiness, and all the beautiful little moments life has to offer. Never stop being wonderfully you! 💗✨';
+let finalTimer=null;
+function showFinalMessage(){
+  go('s6');
+  const box=document.getElementById('finalMessage');
+  const text='And one last thing... I hope this little surprise made you smile. You deserve kindness, happiness, and all the beautiful little moments life has to offer. Never stop being wonderfully you! 💗✨';
+  let i=0;
+  box.textContent='';
+  clearInterval(finalTimer);
+  finalTimer=setInterval(()=>{
+    box.textContent+=text.charAt(i);
+    i++;
+    if(i>=text.length){
+      clearInterval(finalTimer);
+      setTimeout(()=>go('s7'),2200);
+    }
+  },48);
+}
+
 function makeSparkle(){
   const el=document.createElement('div');
   el.className='sparkle';
