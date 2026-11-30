@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>A Little Surprise 💗</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Trebuchet MS',Arial,sans-serif;text-align:center;color:#78445e;background:linear-gradient(135deg,#ffe0ed,#fff5f9,#f2dfff);overflow-x:hidden}
+.screen{min-height:100vh;display:none;flex-direction:column;justify-content:center;align-items:center;padding:25px 18px}
+.screen.active{display:flex}
+h1{font-size:clamp(25px,6vw,34px);margin:12px 0}
+p{line-height:1.65;font-size:17px;max-width:520px}
+button{border:0;border-radius:30px;padding:14px 27px;background:#ff72a5;color:white;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 5px 15px #e5a0bd;margin:8px}
+button:active{transform:scale(.97)}
+.envelope{font-size:100px;animation:float 2s infinite;cursor:pointer}
+@keyframes float{50%{transform:translateY(-13px)}}
+.character{position:relative;width:180px;height:180px;margin:15px auto;animation:bob 2s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.body{position:absolute;width:135px;height:120px;top:35px;left:22px;background:#fff;border-radius:48% 48% 43% 43%;box-shadow:0 7px 20px #d9b8c8}
+.ear{position:absolute;top:17px;width:40px;height:55px;background:#fff;border-radius:50%}
+.left-ear{left:28px;transform:rotate(-25deg)}.right-ear{right:28px;transform:rotate(25deg)}
+.eye{position:absolute;top:76px;width:10px;height:15px;background:#553b49;border-radius:50%;animation:blink 4s infinite}
+.left-eye{left:59px}.right-eye{right:59px}
+@keyframes blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.1)}}
+.cheek{position:absolute;top:98px;width:20px;height:10px;background:#ffb5ca;border-radius:50%}
+.left-cheek{left:39px}.right-cheek{right:39px}
+.mouth{position:absolute;top:101px;left:64px;width:12px;height:8px;border-bottom:3px solid #70485a;border-radius:50%}
+.heart{position:absolute;color:#ff70a5;font-size:26px;animation:heart 2s infinite}
+.heart.one{right:0;top:0}.heart.two{left:0;bottom:5px;animation-delay:.6s}
+@keyframes heart{50%{transform:translateY(-12px) scale(1.2)}}
+.meter{width:min(310px,85vw);height:20px;background:#f5c9db;border-radius:30px;overflow:hidden;margin:18px}
+.fill{height:100%;width:0%;background:linear-gradient(90deg,#ff6c9d,#c77dff);transition:width .08s;border-radius:30px}
+#percent{font-size:32px;font-weight:bold;color:#ed5c91}
+.message{width:min(370px,90vw);min-height:135px;padding:24px 20px;background:#fff;border-radius:20px;box-shadow:0 5px 20px #eac5d7;font-size:19px;line-height:1.7;display:flex;align-items:center;justify-content:center}
+.small{font-size:14px;color:#a36c88}
+.hidden{display:none!important}
+#nextBtn:disabled{opacity:.5;cursor:default}
+.sparkle{position:fixed;top:-25px;z-index:-1;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<section class="screen active" id="s1">
+  <div class="envelope" onclick="begin()">💌</div>
+  <h1>A Little Surprise</h1>
+  <p>Someone made something special for you...</p>
+  <button onclick="begin()">Open Your Letter 💗</button>
+  <p class="small">Tap the envelope to begin</p>
+</section>
+
+<section class="screen" id="s2">
+  <div class="character">
+    <div class="heart one">♥</div><div class="heart two">♥</div>
+    <div class="ear left-ear"></div><div class="ear right-ear"></div>
+    <div class="body"></div><div class="eye left-eye"></div><div class="eye right-eye"></div>
+    <div class="cheek left-cheek"></div><div class="cheek right-cheek"></div><div class="mouth"></div>
+  </div>
+  <h1>Hiii! 💗</h1>
+  <p>I have a tiny surprise for you!</p>
+  <button onclick="showMeter()">Let's See ✨</button>
+</section>
+
+<section class="screen" id="s3">
+  <h1>Measuring Cuteness...</h1>
+  <div class="character">
+    <div class="ear left-ear"></div><div class="ear right-ear"></div>
+    <div class="body"></div><div class="eye left-eye"></div><div class="eye right-eye"></div>
+    <div class="cheek left-cheek"></div><div class="cheek right-cheek"></div><div class="mouth"></div>
+  </div>
+  <div id="percent">0%</div>
+  <div class="meter"><div class="fill" id="fill"></div></div>
+  <p id="meterText">Calculating cuteness... 💕</p>
+</section>
+
+<section class="screen" id="s4">
+  <div class="character">
+    <div class="heart one">♥</div><div class="ear left-ear"></div><div class="ear right-ear"></div>
+    <div class="body"></div><div class="eye left-eye"></div><div class="eye right-eye"></div>
+    <div class="cheek left-cheek"></div><div class="cheek right-cheek"></div><div class="mouth"></div>
+  </div>
+  <h1>Surprise! 🎀</h1>
+  <p>Here are a few little messages for you...</p>
+  <button onclick="startMessages()">Read My Messages 💌</button>
+</section>
+
+<section class="screen" id="s5">
+  <h1>Little Messages 💗</h1>
+  <div class="message" id="typedMessage" aria-live="polite">Get ready... ✨</div>
+  <p class="small" id="counter">Message 1 of 5</p>
+  <button id="nextBtn" onclick="nextMessage()" disabled>Next Message ➜</button>
+</section>
+
+<section class="screen" id="s6">
+  <div class="character">
+    <div class="heart one">♥</div><div class="heart two">♥</div>
+    <div class="ear left-ear"></div><div class="ear right-ear"></div>
+    <div class="body"></div><div class="eye left-eye"></div><div class="eye right-eye"></div>
+    <div class="cheek left-cheek"></div><div class="cheek right-cheek"></div><div class="mouth"></div>
+  </div>
+  <h1>That's All! 💕</h1>
+  <p>Keep smiling and keep spreading happiness.</p>
+  <p>You're a little bundle of sunshine! ☀️</p>
+  <button onclick="location.reload()">Replay Surprise ↻</button>
+</section>
+
+<script>
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function begin(){go('s2');}
+let meterStarted=false;
+function showMeter(){
+  go('s3');
+  if(meterStarted)return;
+  meterStarted=true;
+  let value=0;
+  const timer=setInterval(()=>{
+    value++;
+    document.getElementById('percent').textContent=value+'%';
+    document.getElementById('fill').style.width=(value/120*100)+'%';
+    if(value===30)document.getElementById('meterText').textContent='A little cute... 🌸';
+    if(value===60)document.getElementById('meterText').textContent='Super cute... 💗';
+    if(value===90)document.getElementById('meterText').textContent='Too much cuteness! ✨';
+    if(value===120){
+      clearInterval(timer);
+      document.getElementById('meterText').textContent='Cuteness level: UNLIMITED! 🎀';
+      setTimeout(()=>go('s4'),1400);
+    }
+  },35);
+}
+const messages=[
+  'You deserve all the happiness in the world. 💗',
+  'Never forget how special your smile is. 🌸',
+  'May your days be full of little happy moments. ✨',
+  'Sending you a pocket full of sunshine and good vibes. ☀️',
+  'Keep being your wonderful, cheerful self. You are appreciated! 🎀'
+];
+let messageIndex=0;
+let typingTimer=null;
+function startMessages(){
+  messageIndex=0;
+  go('s5');
+  typeCurrentMessage();
+}
+function typeCurrentMessage(){
+  clearInterval(typingTimer);
+  const box=document.getElementById('typedMessage');
+  const counter=document.getElementById('counter');
+  const button=document.getElementById('nextBtn');
+  const full=messages[messageIndex];
+  let i=0;
+  box.textContent='';
+  counter.textContent='Message '+(messageIndex+1)+' of '+messages.length;
+  button.disabled=true;
+  button.textContent='Typing...';
+  typingTimer=setInterval(()=>{
+    box.textContent+=full.charAt(i);
+    i++;
+    if(i>=full.length){
+      clearInterval(typingTimer);
+      button.disabled=false;
+      button.textContent=messageIndex===messages.length-1?'Finish 💗':'Next Message ➜';
+    }
+  },45);
+}
+function nextMessage(){
+  if(messageIndex<messages.length-1){
+    messageIndex++;
+    typeCurrentMessage();
+  }else{
+    clearInterval(typingTimer);
+    go('s6');
+  }
+}
+function makeSparkle(){
+  const el=document.createElement('div');
+  el.className='sparkle';
+  el.textContent=['♥','♡','✨','💗'][Math.floor(Math.random()*4)];
+  el.style.left=Math.random()*100+'vw';
+  el.style.fontSize=(14+Math.random()*17)+'px';
+  const duration=5+Math.random()*5;
+  el.style.animationDuration=duration+'s';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),duration*1000);
+}
+setInterval(makeSparkle,650);
+</script>
+</body>
+</html>
